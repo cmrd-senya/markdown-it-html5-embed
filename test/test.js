@@ -1,5 +1,6 @@
 'use strict';
 
+var assert = require('assert');
 var path = require('path');
 var generate = require('markdown-it-testgen');
 
@@ -46,6 +47,11 @@ describe('markdown-it-html5-embed with link syntax', function() {
 
   var md = require('markdown-it')().use(require('../lib'), option);
   generate(path.join(__dirname, 'fixtures/link-syntax.txt'), md);
+
+  it('preserves alt text on ordinary images alongside links', function() {
+    var input = '![A *small* icon](missing.png) [More](details.html)';
+    assert.strictEqual(md.render(input), require('markdown-it')().render(input));
+  });
 });
 
 describe('markdown-it-html5-embed mime type filtering', function() {
